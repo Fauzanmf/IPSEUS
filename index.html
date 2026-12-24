@@ -2,22 +2,119 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<title>Ipseus</title>
+<title>Ipseus · Fauzan M Fajri, Frontend Developer</title>
 <meta name="claude:search" content="Planet 3D interaktif untuk situs pribadi. Pengunjung memutar planet ke segala arah, memperbesar, dan berpindah antara sisi siang dan sisi malam. Planet berbenua warna-warni melayang di luar angkasa berbintang dan disinari matahari, mirip bola dunia Google Earth.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Ipseus, planet 3D interaktif tentang saya. Putar ke segala arah, dari sisi siang sampai sisi malam.">
+<meta name="description" content="Fauzan M Fajri, Frontend Developer (React, Next.js) di Jakarta. Portofolio berbentuk planet 3D interaktif: tiap pulau menyimpan satu bagian cerita, dan bulan CV-nya bisa diunduh.">
+<link rel="canonical" href="https://fauzanmf.github.io/IPSEUS/">
+<!-- Pratinjau tautan (Open Graph dan Twitter). Gambar dan URL harus alamat lengkap: ganti kalau situs dipindah. -->
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Ipseus">
+<meta property="og:url" content="https://fauzanmf.github.io/IPSEUS/">
+<meta property="og:title" content="Fauzan M Fajri · Frontend Developer (React, Next.js)">
+<meta property="og:description" content="5 years building web apps end to end. An interactive 3D planet portfolio built from scratch with Three.js: every island tells part of my story, and the CV moon downloads my resume.">
+<meta property="og:image" content="https://fauzanmf.github.io/IPSEUS/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Planet Ipseus: a cartoon planet with labelled islands and a small CV moon orbiting it">
+<meta property="og:locale" content="id_ID">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="profile:first_name" content="Fauzan">
+<meta property="profile:last_name" content="M Fajri">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fauzan M Fajri · Frontend Developer (React, Next.js)">
+<meta name="twitter:description" content="An interactive 3D planet portfolio built from scratch with Three.js. Every island tells part of my story.">
+<meta name="twitter:image" content="https://fauzanmf.github.io/IPSEUS/img/og.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#03050b">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;900&family=Exo+2:wght@400;500&family=Share+Tech+Mono&display=block">
 <link rel="stylesheet" href="css/style.css">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js"}}</script>
 </head>
 <body>
 <canvas id="space" tabindex="0" role="application" aria-label="Planet 3D. Tombol panah memutar, Q dan E memiringkan, plus dan minus memperbesar."></canvas>
-<h1>Ipseus</h1>
-<div id="load"><p id="status" role="status">Membentuk planet</p><progress id="bar" max="1" value="0" aria-label="Kemajuan memuat"></progress></div>
-<p id="hint">Geser untuk memutar, cubit atau gulir untuk zoom</p>
-<nav aria-label="Sisi planet"><button id="to-day" type="button" aria-pressed="false">Siang</button><button id="to-night" type="button" aria-pressed="false">Malam</button></nav>
+<header id="brand">
+  <h1 tabindex="0" aria-describedby="meaning">Ipseus</h1>
+  <div id="meaning" role="tooltip">
+    <p class="say">Ipseus <span>ip·se·us</span></p>
+    <dl>
+      <div><dt>ipse</dt><dd data-en="Latin for “oneself”">bahasa Latin untuk “diri sendiri”</dd></div>
+      <div><dt>-us</dt><dd data-en="a Latin name ending, as in Venus, Sirius and Uranus">akhiran nama Latin, seperti pada Venus, Sirius, dan Uranus</dd></div>
+    </dl>
+    <p data-en="A small planet about myself.">Sebuah planet kecil tentang diri saya sendiri.</p>
+  </div>
+</header>
+<div id="pins" role="group" aria-label="Pulau" data-en-label="Islands"></div>
+<!-- Judul planet proyek: menggantikan judul Ipseus selama pengunjung berada di planet proyek -->
+<header id="world" hidden>
+  <p class="w-kicker" data-en="Project planet · Zans-01 universe">Planet proyek · Semesta Zans-01</p>
+  <h1 id="world-name" tabindex="-1"></h1>
+  <a id="world-link" target="_blank" rel="noopener noreferrer"></a>
+</header>
+<div id="load" role="progressbar" aria-label="Membentuk planet" data-en-label="Forming the planet" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+  <canvas id="ring" aria-hidden="true"></canvas>
+  <div id="welcome">
+    <p class="hello" data-en="Welcome to">Selamat datang di</p>
+    <h2><span class="name">Planet Ipseus<i class="glint" aria-hidden="true"></i><i class="glint" aria-hidden="true"></i><i class="glint" aria-hidden="true"></i></span> <span class="sub" data-en="Zans-01 universe">Semesta Zans-01</span></h2>
+    <p class="about" data-en="This is my profile site. Every island on this planet holds one part of my story.">Ini web profil saya. Setiap pulau di planet ini menyimpan satu cerita tentang saya.</p>
+  </div>
+  <div id="gate">
+    <p id="status" role="status"><span data-en="Forming the planet">Membentuk planet</span> <span id="meter" aria-hidden="true">0%</span></p>
+    <button id="enter" type="button"><span class="kb" data-en="Press any key to continue">Tekan tombol apa saja untuk melanjutkan</span><span class="tap" data-en="Tap the screen to continue">Ketuk layar untuk melanjutkan</span></button>
+  </div>
+</div>
+<p id="hint" data-en="Drag to spin, click an island to open its story">Geser untuk memutar, klik pulau untuk membuka ceritanya</p>
+<button id="music" type="button" aria-pressed="true" aria-label="Musik latar" data-en-label="Background music"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 14.5V4.8l8-1.8v9.7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="5.6" cy="14.6" r="2.1" fill="currentColor"/><circle cx="13.6" cy="12.8" r="2.1" fill="currentColor"/><path class="off" d="M3 3l14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+<button id="lang" type="button"></button>
+<nav aria-label="Sisi planet" data-en-label="Planet side"><button id="to-day" type="button" aria-pressed="false" data-en="Day">Siang</button><button id="to-night" type="button" aria-pressed="false" data-en="Night">Malam</button></nav>
+<!-- Hologram pulau: panel cahaya yang dipancarkan piringan (#saucer) dari tepi layar -->
+<div id="holo" hidden>
+  <aside id="info" aria-labelledby="info-title">
+    <div class="holo-bar">
+      <span class="holo-code" aria-hidden="true" data-en="ZNS-01 // Transmission">ZNS-01 // Transmisi</span>
+      <div class="holo-tools">
+        <button id="info-sound" type="button" aria-label="Efek suara" data-en-label="Sound effects" aria-pressed="true"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2.5 6.5h3l4-3.5v12l-4-3.5h-3z" fill="currentColor" fill-opacity=".25" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path class="on" d="M12 6.2a4 4 0 0 1 0 5.6M14.2 4.2a7 7 0 0 1 0 9.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path class="off" d="M12 6.5l4 5M16 6.5l-4 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
+        <button id="info-close" type="button" aria-label="Tutup hologram" data-en-label="Close hologram"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      </div>
+    </div>
+    <div class="holo-scroll">
+      <div id="info-top" hidden></div>
+      <p id="info-kicker"></p>
+      <h2 id="info-title" tabindex="-1"></h2>
+      <dl id="info-list"></dl>
+      <div id="info-cta" hidden></div>
+      <p id="info-empty" hidden></p>
+      <p id="info-note" hidden><span data-en="Sample content from">Isi contoh dari</span> <code>.env.example</code>. <span data-en="Copy it to .env, then replace it with your own data.">Salin menjadi .env, lalu ganti dengan data Anda.</span></p>
+    </div>
+  </aside>
+  <div class="beam" aria-hidden="true"></div>
+  <div class="dock" aria-hidden="true"></div>
+</div>
+<div id="saucer" aria-hidden="true" hidden>
+  <div class="s-body">
+    <div class="s-glow"></div>
+    <div class="s-disc"><div class="s-lights"></div></div>
+    <div class="s-dome"></div>
+    <div class="s-lens"></div>
+  </div>
+</div>
+<!-- Galeri planet proyek: dibuka dari panel pulau Proyek -->
+<section id="galaxy" role="dialog" aria-modal="true" aria-labelledby="galaxy-title" hidden inert>
+  <div class="g-panel">
+    <div class="g-head">
+      <div>
+        <p class="g-code" data-en="ZNS-01 // Star map">ZNS-01 // Peta bintang</p>
+        <h2 id="galaxy-title" tabindex="-1" data-en="Project planets">Planet proyek</h2>
+        <p class="g-lead" data-en="Public projects you can explore right away. Point at a planet, then fly there.">Proyek publik yang bisa langsung Anda coba. Arahkan kursor ke sebuah planet, lalu terbang ke sana.</p>
+      </div>
+      <button id="galaxy-close" type="button" aria-label="Tutup peta planet" data-en-label="Close planet map"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    </div>
+    <ul id="galaxy-list"></ul>
+  </div>
+</section>
+<p id="travel" role="status" aria-live="polite"></p>
+<script src="js/lang.js"></script>
 <script type="module" src="js/main.js"></script>
 </body>
 </html>

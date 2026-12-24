@@ -1,0 +1,249 @@
+{
+  "syncedAt": "2026-12-24T03:00:50.959Z",
+  "statsUpdatedAt": "2026-12-24T02:19:47.013Z",
+  "company": {
+    "name": "GRAP GRUP by 🍍",
+    "tagline": "Studio video animasi bertenaga AI"
+  },
+  "divisions": [
+    {
+      "name": "What if",
+      "niche": "Sesuatu dengan teori bagaimana jika dalam kondisi dunia nyata",
+      "accounts": [
+        {
+          "platform": "youtube",
+          "name": "@jikajikabygrapgrup"
+        },
+        {
+          "platform": "facebook",
+          "name": "Jika Jika"
+        },
+        {
+          "platform": "instagram",
+          "name": "@zanetc.studio"
+        }
+      ]
+    },
+    {
+      "name": "Cerita nabi",
+      "niche": "Animasi kisah kisah nabi dan rasul dalam islam dan tokoh agama terkenal pada zaman rasul",
+      "accounts": [
+        {
+          "platform": "youtube",
+          "name": "@nabinabibygrapgrup"
+        },
+        {
+          "platform": "facebook",
+          "name": "Nabi Nabi"
+        },
+        {
+          "platform": "instagram",
+          "name": "@zanetc.studio"
+        }
+      ]
+    },
+    {
+      "name": "Ball fight",
+      "niche": "Pertarungan bola dengan kekuatan dalam sebuah kotak",
+      "accounts": []
+    },
+    {
+      "name": "How to",
+      "niche": "cara membuat sesuatu yang berawal dari hal dasar dan secara bertahap menuju produk akhir",
+      "accounts": [
+        {
+          "platform": "youtube",
+          "name": "@gimanagimanabygrapgrup"
+        },
+        {
+          "platform": "instagram",
+          "name": "@zanetc.studio"
+        }
+      ]
+    },
+    {
+      "name": "Drama china",
+      "niche": "Drama kostum China kuno berseri: balas dendam, identitas tersembunyi, dan intrik klan. Setiap episode ditutup dengan cliffhanger.",
+      "accounts": [
+        {
+          "platform": "youtube",
+          "name": "@dramachinabygrapgrup"
+        }
+      ]
+    },
+    {
+      "name": "Find the anomali",
+      "niche": "Sepeti game mencari karakter yang memiliki perbedaan sikap, tampilan, bentuk dan lainnya",
+      "accounts": [
+        {
+          "platform": "youtube",
+          "name": "@manamanabygrapgrup"
+        },
+        {
+          "platform": "facebook",
+          "name": "Mana Mana"
+        },
+        {
+          "platform": "instagram",
+          "name": "@zanetc.studio"
+        }
+      ]
+    },
+    {
+      "name": "3d spinned art",
+      "niche": "Objek 3d dengan style dotted or hologram yang berputar 360drrajat , karena ini dotted atau hologram, targetnya adalah penonton dapat membuat objek berputar kekanan atau kekiri dri persepsi masing2",
+      "accounts": [
+        {
+          "platform": "youtube",
+          "name": "@kemanakemanabygrapgrup"
+        }
+      ]
+    },
+    {
+      "name": "Animated song",
+      "niche": "Animasikan part lagu",
+      "accounts": []
+    },
+    {
+      "name": "Animated clip",
+      "niche": "Animasikan clip dengan penggambaran komedi",
+      "accounts": []
+    },
+    {
+      "name": "Animated story",
+      "niche": "Kisah fiksi atau urban legend yang dianimasikan untuk anak anak , dengan cerita ringan dan mendidik",
+      "accounts": []
+    },
+    {
+      "name": "Video pembelajaran hewan",
+      "niche": "Animasi untuk belaja hewan",
+      "accounts": [
+        {
+          "platform": "instagram",
+          "name": "@zanetc.studio"
+        }
+      ]
+    },
+    {
+      "name": "Jalan Jalan",
+      "niche": "cerita daerah daerah diindonesia yang punya keunikan",
+      "accounts": [
+        {
+          "platform": "instagram",
+          "name": "@zanetc.studio"
+        }
+      ]
+    },
+    {
+      "name": "Lawan lawan",
+      "niche": "Simulasi pertarungan dari apapun melawan apapun sebanyak apapun",
+      "accounts": [
+        {
+          "platform": "instagram",
+          "name": "@zanetc.studio"
+        }
+      ]
+    }
+  ],
+  "produced": 70,
+  "published": 55,
+  "total": {
+    "views": 79745,
+    "likes": 524,
+    "comments": 9
+  },
+  "platforms": {
+    "youtube": {
+      "name": "YouTube",
+      "views": 71978,
+      "likes": 492,
+      "comments": 9,
+      "videos": 55,
+      "accounts": [
+        "@jikajikabygrapgrup",
+        "@nabinabibygrapgrup",
+        "@gimanagimanabygrapgrup",
+        "@dramachinabygrapgrup",
+        "@manamanabygrapgrup",
+        "@kemanakemanabygrapgrup"
+      ]
+    },
+    "facebook": {
+      "name": "Facebook",
+      "views": 6502,
+      "likes": 21,
+      "comments": 0,
+      "videos": 31,
+      "accounts": [
+        "Jika Jika",
+        "Nabi Nabi",
+        "Mana Mana"
+      ]
+    },
+    "instagram": {
+      "name": "Instagram",
+      "views": 1265,
+      "likes": 11,
+      "comments": 0,
+      "videos": 2,
+      "accounts": [
+        "@zanetc.studio"
+      ]
+    },
+    "tiktok": {
+      "name": "TikTok",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "videos": 1,
+      "accounts": []
+    }
+  },
+  "top": [
+    {
+      "title": "Bagaimana Jika Besok Matahari Tidak Terbit dan Hari Selalu Malam?",
+      "division": "What if",
+      "views": 13547,
+      "links": {
+        "youtube": "https://www.youtube.com/watch?v=EES8EjY-lDY",
+        "facebook": "https://www.facebook.com/reel/3099955227016150/"
+      }
+    },
+    {
+      "title": "Bagaimana Jika Besok Matahari Tidak Terbenam dan Hari Selalu Siang?",
+      "division": "What if",
+      "views": 11474,
+      "links": {
+        "youtube": "https://www.youtube.com/watch?v=1CB6CY-vczA",
+        "facebook": "https://www.facebook.com/reel/1593123509287342/"
+      }
+    },
+    {
+      "title": "Gravitasi Bumi Naik 5 Kali Lipat, Kamu Cuma Punya 5 Detik",
+      "division": "What if",
+      "views": 10271,
+      "links": {
+        "youtube": "https://www.youtube.com/watch?v=gmx8mXfb1_k",
+        "facebook": "https://www.facebook.com/reel/1127122940309915/"
+      }
+    },
+    {
+      "title": "Gravitasi Bumi 5 Kali Lebih Lemah: Seru, Sampai Kamu Menarik Napas",
+      "division": "What if",
+      "views": 4349,
+      "links": {
+        "youtube": "https://www.youtube.com/watch?v=9Vr16uyLQcU",
+        "facebook": "https://www.facebook.com/reel/1537303918296105/"
+      }
+    },
+    {
+      "title": "Tebing Ini Sedang Menatapmu! Bisa Temukan Matanya dalam 10 Detik?",
+      "division": "Find the anomali",
+      "views": 2679,
+      "links": {
+        "youtube": "https://www.youtube.com/watch?v=wwhuGXesm84",
+        "facebook": "https://www.facebook.com/reel/1924629331867231/"
+      }
+    }
+  ]
+}
