@@ -109,3 +109,7 @@ Bahasa dipilih oleh `js/lang.js` (skrip biasa, dimuat sebelum modul) supaya laya
 ## Uji
 
 Tambahkan ke alamat halaman: `?size=512` memakai tekstur ringan, `?paused` menghentikan animasi.
+
+## Lisensi
+
+Kode sumber memakai [lisensi MIT](LICENSE). Konten pribadi tidak termasuk: CV di `files/`, gambar di `img/`, data di `data/`, dan teks tentang saya serta proyek saya (misalnya di `js/projects.js` dan `js/regions.js`). Kalau Anda membuat situs sendiri dari kode ini, ganti konten itu dengan milik Anda.

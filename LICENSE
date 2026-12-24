@@ -1,0 +1,40 @@
+MIT License
+
+Copyright (c) 2026 Fauzan M Fajri
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+Personal content
+
+The MIT License above covers the source code only. It does not cover the
+author's personal content, which remains Copyright (c) 2026 Fauzan M Fajri,
+all rights reserved:
+
+- files/  (the author's CV)
+- img/    (photos, project screenshots, logos and the social preview image)
+- data/   (statistics of the author's projects)
+- the text that describes the author, the author's work history and the
+  author's projects, for example in js/projects.js and js/regions.js
+
+If you build your own site from this code, replace that content with your own.
+.env.example contains placeholder text only and may be used freely.
+
+Third-party code loaded at run time, such as three.js, keeps its own license.
