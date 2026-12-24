@@ -13,6 +13,7 @@ export class Orbit {
     this.spin = new THREE.Vector3();          // kecepatan sudut (rad/detik) pada sumbu layar
     this.max = 4; this.dist = 4; this.wantDist = 4;
     this.fly = null;
+    this.tilt = 0; this.wantTilt = 0;         // kamera menengadah (rad), dipakai saat melihat satu pulau
     this.pointers = new Map();
     this._t = new THREE.Quaternion();
     this.onGrab = () => {};
@@ -130,7 +131,8 @@ export class Orbit {
       this.spin.multiplyScalar(Math.exp(-FRICTION * dt));
     }
     this.dist += (this.wantDist - this.dist) * (1 - Math.exp(-9 * dt));
-    this.camera.quaternion.copy(this.q);
+    this.tilt = this.still ? this.wantTilt : this.tilt + (this.wantTilt - this.tilt) * (1 - Math.exp(-3 * dt));
+    this.camera.quaternion.copy(this.q).multiply(this._t.setFromAxisAngle(X, this.tilt));
     this.camera.position.set(0, 0, this.dist).applyQuaternion(this.q);
     this.camera.updateMatrixWorld();
   }
